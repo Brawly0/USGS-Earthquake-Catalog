@@ -25,10 +25,6 @@ All project code is in the [`assignment1`](assignment1/) folder.
 - Click an earthquake to see its location, magnitude, depth, time and tsunami alert
 - **Near Palestine** view: earthquakes within a chosen radius of Palestine, along the Dead Sea Transform fault
 
-### Real-World Scenario
-
-Palestine sits on the Dead Sea Transform fault, one of the most active fault lines in the region. The app lets residents, students and emergency teams quickly check recent seismic activity nearby and around the world, using official real-time data.
-
 ### API Endpoint
 
 ```
