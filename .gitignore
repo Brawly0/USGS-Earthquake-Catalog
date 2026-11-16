@@ -21,3 +21,4 @@ desktop.ini
 # Local tooling
 CLAUDE.md
 .claude/
+.playwright-mcp/
