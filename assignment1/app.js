@@ -34,13 +34,27 @@ function magnitudeColor(mag) {
 function addQuake(quake) {
   // GeoJSON coordinates are [longitude, latitude, depth]
   const [lon, lat] = quake.geometry.coordinates;
-  const mag = quake.properties.mag;
+  const depth = quake.geometry.coordinates[2];
+  const info = quake.properties;
+  const mag = info.mag;
+
+  // Details shown when the circle is clicked
+  const details = `
+    <b>${info.place}</b><br>
+    Magnitude: ${mag}<br>
+    Depth: ${depth.toFixed(1)} km<br>
+    Time: ${new Date(info.time).toLocaleString()}<br>
+    Tsunami alert: ${info.tsunami === 1 ? "Yes" : "No"}<br>
+    <a href="${info.url}" target="_blank">More on USGS</a>
+  `;
 
   L.circleMarker([lat, lon], {
     radius: mag * 2.5, // bigger quake = bigger circle
     color: magnitudeColor(mag),
     fillOpacity: 0.6,
-  }).addTo(quakeLayer);
+  })
+    .bindPopup(details)
+    .addTo(quakeLayer);
 }
 
 // Ask the API for earthquakes and show them
