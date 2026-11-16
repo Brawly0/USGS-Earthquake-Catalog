@@ -2,8 +2,8 @@
 const map = L.map("map").setView([20, 0], 2);
 
 // Background map images (tiles)
-L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-  attribution: "&copy; OpenStreetMap contributors &copy; CARTO",
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+  attribution: "Tiles &copy; Esri",
 }).addTo(map);
 
 // ---------------- Earthquake data ----------------
