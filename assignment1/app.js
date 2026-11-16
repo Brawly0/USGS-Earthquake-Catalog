@@ -65,13 +65,16 @@ function addQuake(quake) {
   const mag = info.mag;
   const level = magnitudeLevel(mag);
 
+  // Tsunami alert: show "Yes" in red so it stands out
+  const tsunami = info.tsunami === 1 ? '<span class="tsunami-yes">Yes</span>' : "No";
+
   // Details shown when the circle is clicked
   const details = `
-    <b>${info.place}</b><br>
-    Magnitude: ${mag}<br>
-    Depth: ${depth.toFixed(1)} km<br>
-    Time: ${new Date(info.time).toLocaleString()}<br>
-    Tsunami alert: ${info.tsunami === 1 ? "Yes" : "No"}<br>
+    <h3>${info.place}</h3>
+    <b>Magnitude:</b> ${mag.toFixed(1)} (${level.name})<br>
+    <b>Depth:</b> ${depth.toFixed(1)} km<br>
+    <b>Date/time:</b> ${new Date(info.time).toLocaleString()}<br>
+    <b>Tsunami alert:</b> ${tsunami}<br>
     <a href="${info.url}" target="_blank">More on USGS</a>
   `;
 
@@ -80,7 +83,8 @@ function addQuake(quake) {
     color: level.color,
     fillOpacity: 0.6,
   })
-    .bindPopup(details)
+    .bindTooltip(`M ${mag.toFixed(1)} – ${info.place}`) // quick label on mouse hover
+    .bindPopup(details) // full details on click
     .addTo(quakeLayer);
 }
 
@@ -122,6 +126,9 @@ async function loadEarthquakes() {
     const data = await response.json();
 
     quakeLayer.clearLayers();
+
+    // Draw the strongest first, so smaller circles end up on top and can still be clicked
+    data.features.sort((a, b) => b.properties.mag - a.properties.mag);
     data.features.forEach(addQuake);
 
     statusText.textContent = `Showing ${data.features.length} earthquakes`;

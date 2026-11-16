@@ -62,6 +62,21 @@ header button:hover {
   background: #1d4ed8;
 }
 
+/* ---------- Earthquake popup ---------- */
+.leaflet-popup-content {
+  line-height: 1.6;
+}
+
+.leaflet-popup-content h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.tsunami-yes {
+  color: #b91c1c;
+  font-weight: bold;
+}
+
 /* ---------- Legend ---------- */
 .legend {
   background: white;
