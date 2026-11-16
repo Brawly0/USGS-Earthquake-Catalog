@@ -6,8 +6,9 @@ COM4381: Web Services Technologies – 1st Semester 2026/2027
 
 | Name | Student ID |
 |------|------------|
-| TBD  | TBD        |
-| TBD  | TBD        |
+| Mohammad Humaidan | 123174 |
+| Mahdi Al-Sheikh | 1230378 |
+| Ahmad Taweel | 1230000 |
 
 ## Project Description
 
@@ -15,6 +16,19 @@ COM4381: Web Services Technologies – 1st Semester 2026/2027
 
 TBD – what the app does and the real-world scenario it solves.
 
+## Technologies
+
+- HTML, CSS and plain JavaScript
+- [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) for calling the REST service (no external libraries)
+
 ## How to Run
 
-TBD – required libraries and steps to start the app.
+No installation is required.
+
+1. Clone the repository:
+   ```
+   git clone https://github.com/Brawly0/COM4381-Web-Services.git
+   ```
+2. Open `assignment1/index.html` in any modern browser (Chrome, Edge, Firefox).
+
+An internet connection is required, since the app calls the API live.
