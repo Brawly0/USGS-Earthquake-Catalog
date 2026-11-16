@@ -1,9 +1,27 @@
-// Create the map, centered so the whole world is visible
-const map = L.map("map").setView([20, 0], 2);
+// Create the map. maxBounds stops the user from dragging past the edge of the world.
+const map = L.map("map", {
+  maxBounds: [[-90, -180], [90, 180]],
+  maxBoundsViscosity: 1, // 1 = the edge is solid, the map can't be pulled past it
+  zoomSnap: 0.1, // allow in-between zoom levels (like 2.9) so the world fits the screen exactly
+});
+
+// Don't let the user zoom out so far that the world shows more than once.
+// At zoom 0 the world is 256 px, and every zoom level doubles it,
+// so this finds the zoom where one world is as big as the map box.
+function updateMinZoom() {
+  const size = map.getSize();
+  map.setMinZoom(Math.log2(Math.max(size.x, size.y) / 256));
+}
+updateMinZoom();
+map.on("resize", updateMinZoom); // the window size changed
+
+// Start centered so the whole world is visible
+map.setView([20, 0], 2);
 
 // Background map images (tiles)
 L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
   attribution: "Tiles &copy; Esri",
+  noWrap: true, // draw the world only once, not repeated left and right
 }).addTo(map);
 
 // ---------------- Earthquake data ----------------
