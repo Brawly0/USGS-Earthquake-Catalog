@@ -41,11 +41,19 @@ function daysAgo(days) {
   return date.toISOString().slice(0, 10);
 }
 
-// Pick a color based on the magnitude
-function magnitudeColor(mag) {
-  if (mag >= 6) return "#b91c1c"; // red: strong
-  if (mag >= 4.5) return "#f97316"; // orange: moderate
-  return "#eab308"; // yellow: light
+// The 3 magnitude levels. The circles, the popup and the legend all use this list,
+// so the colors always match.
+const levels = [
+  { name: "Strong", range: "6+", color: "#b91c1c" }, // red
+  { name: "Moderate", range: "4.5 – 6", color: "#f97316" }, // orange
+  { name: "Light", range: "under 4.5", color: "#eab308" }, // yellow
+];
+
+// Pick the level of an earthquake from its magnitude
+function magnitudeLevel(mag) {
+  if (mag >= 6) return levels[0]; // strong
+  if (mag >= 4.5) return levels[1]; // moderate
+  return levels[2]; // light
 }
 
 // Draw one earthquake on the map
@@ -55,6 +63,7 @@ function addQuake(quake) {
   const depth = quake.geometry.coordinates[2];
   const info = quake.properties;
   const mag = info.mag;
+  const level = magnitudeLevel(mag);
 
   // Details shown when the circle is clicked
   const details = `
@@ -68,12 +77,34 @@ function addQuake(quake) {
 
   L.circleMarker([lat, lon], {
     radius: mag * 2.5, // bigger quake = bigger circle
-    color: magnitudeColor(mag),
+    color: level.color,
     fillOpacity: 0.6,
   })
     .bindPopup(details)
     .addTo(quakeLayer);
 }
+
+// ---------------- Legend ----------------
+
+// A small box in the corner of the map that explains the colors
+const legend = L.control({ position: "bottomright" });
+
+legend.onAdd = function () {
+  const box = L.DomUtil.create("div", "legend");
+  box.innerHTML = "<b>Magnitude</b>";
+
+  // One row per level: a colored dot, then the name and range
+  levels.forEach((level) => {
+    box.innerHTML += `
+      <div><span class="dot" style="background: ${level.color}"></span>${level.name} (${level.range})</div>
+    `;
+  });
+
+  box.innerHTML += "<small>Bigger circle = stronger quake</small>";
+  return box;
+};
+
+legend.addTo(map);
 
 // Ask the API for earthquakes and show them
 async function loadEarthquakes() {
