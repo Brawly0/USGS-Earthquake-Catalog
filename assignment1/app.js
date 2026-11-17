@@ -33,12 +33,15 @@ const API_URL = "https://earthquake.usgs.gov/fdsnws/event/1/query";
 const quakeLayer = L.layerGroup().addTo(map);
 
 const statusText = document.getElementById("status");
+const timeRange = document.getElementById("timeRange");
+const minMagnitude = document.getElementById("minMagnitude");
+const searchButton = document.getElementById("searchButton");
 
-// Returns the date N days ago as "YYYY-MM-DD"
+// Returns the exact date and time N days ago
 function daysAgo(days) {
   const date = new Date();
-  date.setDate(date.getDate() - days);
-  return date.toISOString().slice(0, 10);
+  date.setTime(date.getTime() - days * 24 * 60 * 60 * 1000);
+  return date.toISOString();
 }
 
 // The 3 magnitude levels. The circles, the popup and the legend all use this list,
@@ -116,10 +119,10 @@ async function loadEarthquakes() {
 
   // Query parameters sent to the API
   const params = new URLSearchParams({
-    format: "geojson",
-    starttime: daysAgo(7),
-    minmagnitude: 4.5,
-  });
+  format: "geojson",
+  starttime: daysAgo(Number(timeRange.value)),
+  minmagnitude: minMagnitude.value,
+});
 
   try {
     const response = await fetch(`${API_URL}?${params}`);
@@ -136,5 +139,7 @@ async function loadEarthquakes() {
     statusText.textContent = "Could not load earthquakes. Check your internet connection.";
   }
 }
+
+searchButton.addEventListener("click", loadEarthquakes);
 
 loadEarthquakes();

@@ -12,6 +12,23 @@
 <body>
   <header>
     <h1>Live Earthquake Map</h1>
+    <div id="filters">
+  <label for="timeRange">Time range:</label>
+  <select id="timeRange">
+    <option value="1">Past day</option>
+    <option value="7" selected>Past week</option>
+    <option value="30">Past month</option>
+  </select>
+
+  <label for="minMagnitude">Minimum magnitude:</label>
+  <select id="minMagnitude">
+    <option value="2.5">2.5</option>
+    <option value="4.5" selected>4.5</option>
+    <option value="6">6</option>
+  </select>
+
+  <button id="searchButton" type="button">Search</button>
+</div>
     <p id="status">Loading earthquakes...</p>
   </header>
 
