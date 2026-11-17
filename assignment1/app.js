@@ -36,6 +36,10 @@ const statusText = document.getElementById("status");
 const timeRange = document.getElementById("timeRange");
 const minMagnitude = document.getElementById("minMagnitude");
 const searchButton = document.getElementById("searchButton");
+const nearPalestine = document.getElementById("nearPalestine");
+
+// Center of Palestine (near Ramallah) and the search radius
+const PALESTINE = { lat: 31.9, lon: 35.2, radiusKm: 500 };
 
 // Returns the exact date and time N days ago
 function daysAgo(days) {
@@ -123,6 +127,16 @@ async function loadEarthquakes() {
   starttime: daysAgo(Number(timeRange.value)),
   minmagnitude: minMagnitude.value,
 });
+
+  // Near Palestine: the API only returns quakes within 500 km of this point
+  if (nearPalestine.checked) {
+    params.set("latitude", PALESTINE.lat);
+    params.set("longitude", PALESTINE.lon);
+    params.set("maxradiuskm", PALESTINE.radiusKm);
+    map.setView([PALESTINE.lat, PALESTINE.lon], 6); // zoom in on the region
+  } else {
+    map.setView([20, 0], 2); // back to the whole world
+  }
 
   try {
     const response = await fetch(`${API_URL}?${params}`);
