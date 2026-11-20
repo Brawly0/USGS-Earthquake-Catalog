@@ -140,7 +140,12 @@ async function loadEarthquakes() {
 
   try {
     const response = await fetch(`${API_URL}?${params}`);
-    const data = await response.json();
+
+if (!response.ok) {
+  throw new Error(`USGS request failed: ${response.status}`);
+}
+
+const data = await response.json();
 
     quakeLayer.clearLayers();
 
@@ -148,7 +153,11 @@ async function loadEarthquakes() {
     data.features.sort((a, b) => b.properties.mag - a.properties.mag);
     data.features.forEach(addQuake);
 
-    statusText.textContent = `Showing ${data.features.length} earthquakes`;
+    if (data.features.length === 0) {
+  statusText.textContent = "No earthquakes found for these filters";
+} else {
+  statusText.textContent = `Showing ${data.features.length} earthquakes`;
+}
   } catch (error) {
     statusText.textContent = "Could not load earthquakes. Check your internet connection.";
   }
