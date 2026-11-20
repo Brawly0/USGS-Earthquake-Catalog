@@ -1,0 +1,273 @@
+{
+  "info": {
+    "_postman_id": "549edc29-cdd3-4c12-a145-28b6d645c4be",
+    "name": "USGS Earthquake API",
+    "description": "Saved requests for the USGS Earthquake Catalog API (COM4381 Project 1).\n\n- Root URL: https://earthquake.usgs.gov\n- Base path: /fdsnws/event/1\n- Resources: /query (the earthquakes) and /count (how many earthquakes match)\n- Method: GET (read only). No API key needed.\n\nRequests 1-4 are the same request with a different `format`, so they show different representations of the same resource.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60337960",
+    "_collection_link": "https://go.postman.co/collection/60337960-549edc29-cdd3-4c12-a145-28b6d645c4be?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "1. Basic request (GeoJSON)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-11-01&minmagnitude=4.5",
+          "protocol": "https",
+          "host": [
+            "earthquake",
+            "usgs",
+            "gov"
+          ],
+          "path": [
+            "fdsnws",
+            "event",
+            "1",
+            "query"
+          ],
+          "query": [
+            {
+              "key": "format",
+              "value": "geojson",
+              "description": "Response format: geojson, csv, xml, kml or text"
+            },
+            {
+              "key": "starttime",
+              "value": "2026-11-01",
+              "description": "Only earthquakes after this date (YYYY-MM-DD)"
+            },
+            {
+              "key": "minmagnitude",
+              "value": "4.5",
+              "description": "Only earthquakes at least this strong"
+            }
+          ]
+        },
+        "description": "Earthquakes since 1 Nov 2026 with magnitude 4.5 or more, as GeoJSON (JSON with coordinates). This is the same kind of request our web app sends."
+      },
+      "response": []
+    },
+    {
+      "name": "2. Same request as CSV",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2026-11-01&minmagnitude=4.5",
+          "protocol": "https",
+          "host": [
+            "earthquake",
+            "usgs",
+            "gov"
+          ],
+          "path": [
+            "fdsnws",
+            "event",
+            "1",
+            "query"
+          ],
+          "query": [
+            {
+              "key": "format",
+              "value": "csv",
+              "description": "Response format: geojson, csv, xml, kml or text"
+            },
+            {
+              "key": "starttime",
+              "value": "2026-11-01",
+              "description": "Only earthquakes after this date (YYYY-MM-DD)"
+            },
+            {
+              "key": "minmagnitude",
+              "value": "4.5",
+              "description": "Only earthquakes at least this strong"
+            }
+          ]
+        },
+        "description": "Same resource and same filters, only `format` changed. The server answers with a table: one line per earthquake, values separated by commas (opens in Excel)."
+      },
+      "response": []
+    },
+    {
+      "name": "3. Same request as XML",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=xml&starttime=2026-11-01&minmagnitude=4.5",
+          "protocol": "https",
+          "host": [
+            "earthquake",
+            "usgs",
+            "gov"
+          ],
+          "path": [
+            "fdsnws",
+            "event",
+            "1",
+            "query"
+          ],
+          "query": [
+            {
+              "key": "format",
+              "value": "xml",
+              "description": "Response format: geojson, csv, xml, kml or text"
+            },
+            {
+              "key": "starttime",
+              "value": "2026-11-01",
+              "description": "Only earthquakes after this date (YYYY-MM-DD)"
+            },
+            {
+              "key": "minmagnitude",
+              "value": "4.5",
+              "description": "Only earthquakes at least this strong"
+            }
+          ]
+        },
+        "description": "Same request in XML. USGS uses the QuakeML standard, made for seismology tools."
+      },
+      "response": []
+    },
+    {
+      "name": "4. Same request as text",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=text&starttime=2026-11-01&minmagnitude=4.5",
+          "protocol": "https",
+          "host": [
+            "earthquake",
+            "usgs",
+            "gov"
+          ],
+          "path": [
+            "fdsnws",
+            "event",
+            "1",
+            "query"
+          ],
+          "query": [
+            {
+              "key": "format",
+              "value": "text",
+              "description": "Response format: geojson, csv, xml, kml or text"
+            },
+            {
+              "key": "starttime",
+              "value": "2026-11-01",
+              "description": "Only earthquakes after this date (YYYY-MM-DD)"
+            },
+            {
+              "key": "minmagnitude",
+              "value": "4.5",
+              "description": "Only earthquakes at least this strong"
+            }
+          ]
+        },
+        "description": "Same request as plain text: one line per earthquake, values separated by |."
+      },
+      "response": []
+    },
+    {
+      "name": "5. Radius search near Palestine",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-01-01&minmagnitude=2.5&latitude=31.9&longitude=35.2&maxradiuskm=500",
+          "protocol": "https",
+          "host": [
+            "earthquake",
+            "usgs",
+            "gov"
+          ],
+          "path": [
+            "fdsnws",
+            "event",
+            "1",
+            "query"
+          ],
+          "query": [
+            {
+              "key": "format",
+              "value": "geojson",
+              "description": "Response format: geojson, csv, xml, kml or text"
+            },
+            {
+              "key": "starttime",
+              "value": "2026-01-01",
+              "description": "Only earthquakes after this date (YYYY-MM-DD)"
+            },
+            {
+              "key": "minmagnitude",
+              "value": "2.5",
+              "description": "Only earthquakes at least this strong"
+            },
+            {
+              "key": "latitude",
+              "value": "31.9",
+              "description": "Center of the search circle (north / south)"
+            },
+            {
+              "key": "longitude",
+              "value": "35.2",
+              "description": "Center of the search circle (east / west)"
+            },
+            {
+              "key": "maxradiuskm",
+              "value": "500",
+              "description": "Radius of the search circle, in km"
+            }
+          ]
+        },
+        "description": "Only earthquakes within 500 km of the point 31.9, 35.2 (Ramallah area). Earthquakes are rare here, so this searches from the start of 2026 with magnitude 2.5 or more. Our app's \"Near Palestine\" checkbox uses the same three parameters."
+      },
+      "response": []
+    },
+    {
+      "name": "6. Count only",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://earthquake.usgs.gov/fdsnws/event/1/count?format=geojson&starttime=2026-11-01&minmagnitude=4.5",
+          "protocol": "https",
+          "host": [
+            "earthquake",
+            "usgs",
+            "gov"
+          ],
+          "path": [
+            "fdsnws",
+            "event",
+            "1",
+            "count"
+          ],
+          "query": [
+            {
+              "key": "format",
+              "value": "geojson",
+              "description": "Response format: geojson, csv, xml, kml or text"
+            },
+            {
+              "key": "starttime",
+              "value": "2026-11-01",
+              "description": "Only earthquakes after this date (YYYY-MM-DD)"
+            },
+            {
+              "key": "minmagnitude",
+              "value": "4.5",
+              "description": "Only earthquakes at least this strong"
+            }
+          ]
+        },
+        "description": "Different path: /count instead of /query, with the same filters as request 1. The server only says how many earthquakes match, so the number should equal the number of features in request 1."
+      },
+      "response": []
+    }
+  ]
+}
