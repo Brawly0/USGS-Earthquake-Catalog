@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Live Earthquake Map</title>
 
-  <!-- Leaflet map library (CSS) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -13,34 +12,32 @@
   <header>
     <h1>Live Earthquake Map</h1>
     <div id="filters">
-  <label for="timeRange">Time range:</label>
-  <select id="timeRange">
-    <option value="1">Past day</option>
-    <option value="7" selected>Past week</option>
-    <option value="30">Past month</option>
-  </select>
+      <label for="timeRange">Time range:</label>
+      <select id="timeRange">
+        <option value="1">Past day</option>
+        <option value="7" selected>Past week</option>
+        <option value="30">Past month</option>
+      </select>
 
-  <label for="minMagnitude">Minimum magnitude:</label>
-  <select id="minMagnitude">
-    <option value="2.5">2.5</option>
-    <option value="4.5" selected>4.5</option>
-    <option value="6">6</option>
-  </select>
+      <label for="minMagnitude">Minimum magnitude:</label>
+      <select id="minMagnitude">
+        <option value="2.5">2.5</option>
+        <option value="4.5" selected>4.5</option>
+        <option value="6">6</option>
+      </select>
 
-  <label>
-    <input type="checkbox" id="nearPalestine">
-    Near Palestine (500 km)
-  </label>
+      <label>
+        <input type="checkbox" id="nearPalestine">
+        Near Palestine (500 km)
+      </label>
 
-  <button id="searchButton" type="button">Search</button>
-</div>
+      <button id="searchButton" type="button">Search</button>
+    </div>
     <p id="status">Loading earthquakes...</p>
   </header>
 
-  <!-- The map is drawn inside this div -->
   <div id="map"></div>
 
-  <!-- Leaflet map library (JavaScript), then our own code -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="app.js"></script>
 </body>
