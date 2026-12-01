@@ -178,7 +178,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-01-01&minmagnitude=2.5&latitude=31.9&longitude=35.2&maxradiuskm=500",
+          "raw": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-11-03&minmagnitude=2.5&latitude=31.9&longitude=35.2&maxradiuskm=500",
           "protocol": "https",
           "host": [
             "earthquake",
@@ -199,7 +199,7 @@
             },
             {
               "key": "starttime",
-              "value": "2026-01-01",
+              "value": "2026-11-03",
               "description": "Only earthquakes after this date (YYYY-MM-DD)"
             },
             {
@@ -224,7 +224,7 @@
             }
           ]
         },
-        "description": "Only earthquakes within 500 km of the point 31.9, 35.2 (Ramallah area). Earthquakes are rare here, so this searches from the start of 2026 with magnitude 2.5 or more. Our app's \"Near Palestine\" checkbox uses the same three parameters."
+        "description": "Only earthquakes within 500 km of the point 31.9, 35.2 (Ramallah area). Magnitude 2.5 or more since 3 November 2026, which is the app's \"Past month\" on 3 December. Our app's \"Near Palestine\" checkbox uses the same three parameters."
       },
       "response": []
     },
