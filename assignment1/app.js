@@ -1,8 +1,14 @@
+const WORLD = [[-90, -180], [90, 180]];
+
 const map = L.map("map", {
-  maxBounds: [[-90, -180], [90, 180]],
+  maxBounds: WORLD,
   maxBoundsViscosity: 1,
-  zoomSnap: 0.1,
+  zoomSnap: 0, // no rounding, so the zoom fits the world to the screen exactly
 });
+
+// Lets the map move past the edge while a popup is open, so popups at the edge are not cut off
+map.on("popupopen", () => map.setMaxBounds(null));
+map.on("popupclose", () => map.setMaxBounds(WORLD));
 
 // Sets the minimum zoom so the world is never shown more than once
 function updateMinZoom() {
@@ -17,6 +23,7 @@ map.setView([20, 0], 2);
 L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
   attribution: "Tiles &copy; Esri",
   noWrap: true,
+  bounds: WORLD, // don't ask for tiles past the edge of the world
 }).addTo(map);
 
 const API_URL = "https://earthquake.usgs.gov/fdsnws/event/1/query";
@@ -131,6 +138,8 @@ async function loadEarthquakes() {
 
     if (data.features.length === 0) {
       statusText.textContent = "No earthquakes found for these filters";
+    } else if (data.features.length === 1) {
+      statusText.textContent = "Showing 1 earthquake";
     } else {
       statusText.textContent = `Showing ${data.features.length} earthquakes`;
     }
