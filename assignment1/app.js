@@ -104,7 +104,7 @@ legend.onAdd = function () {
 legend.addTo(map);
 
 // Fetches earthquakes from the USGS API using the chosen filters and shows them
-async function loadEarthquakes() {
+async function loadEarthquakes(moveMap = true) {
   statusText.textContent = "Loading earthquakes...";
 
   const params = new URLSearchParams({
@@ -117,9 +117,14 @@ async function loadEarthquakes() {
     params.set("latitude", PALESTINE.lat);
     params.set("longitude", PALESTINE.lon);
     params.set("maxradiuskm", PALESTINE.radiusKm);
-    map.setView([PALESTINE.lat, PALESTINE.lon], 6);
-  } else {
-    map.setView([20, 0], 2);
+  }
+
+  if (moveMap) {
+    if (nearPalestine.checked) {
+      map.setView([PALESTINE.lat, PALESTINE.lon], 6);
+    } else {
+      map.setView([20, 0], 2);
+    }
   }
 
   try {
@@ -136,18 +141,24 @@ async function loadEarthquakes() {
     data.features.sort((a, b) => b.properties.mag - a.properties.mag);
     data.features.forEach(addQuake);
 
-    if (data.features.length === 0) {
-      statusText.textContent = "No earthquakes found for these filters";
-    } else if (data.features.length === 1) {
-      statusText.textContent = "Showing 1 earthquake";
+    const count = data.features.length;
+    const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    const updated = `Last updated ${time}`;
+
+    if (count === 0) {
+      statusText.textContent = `No earthquakes found for these filters · ${updated}`;
     } else {
-      statusText.textContent = `Showing ${data.features.length} earthquakes`;
+      const strongest = data.features[0].properties;
+      const label = count === 1 ? "1 earthquake" : `${count} earthquakes`;
+      statusText.textContent = `Showing ${label} · Strongest: M ${strongest.mag.toFixed(1)} – ${strongest.place} · ${updated}`;
     }
   } catch (error) {
     statusText.textContent = "Could not load earthquakes. Check your internet connection.";
   }
 }
 
-searchButton.addEventListener("click", loadEarthquakes);
+searchButton.addEventListener("click", () => loadEarthquakes());
+
+setInterval(() => loadEarthquakes(false), 5 * 60 * 1000);
 
 loadEarthquakes();
