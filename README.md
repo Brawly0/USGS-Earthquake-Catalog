@@ -18,6 +18,8 @@ All project code is in the [`assignment1`](assignment1/) folder.
 
 **Live Earthquake Map** is a web app that shows recent earthquakes around the world on an interactive map, using live data from the USGS REST API.
 
+![Live Earthquake Map](assignment1/screenshot.png)
+
 ### Features
 
 - Every earthquake is plotted on a world map, sized and colored by magnitude
